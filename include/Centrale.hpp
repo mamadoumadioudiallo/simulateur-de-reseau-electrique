@@ -18,9 +18,7 @@ namespace pg{
             }
 
             void afficher() const override {
-                std::cout << "Centrale :  " << getName()
-                          << " Puissance : " << puissance.getValue() 
-                          << std::endl;
+                std::cout << "Centrale :  " << getName() << " Puissance : " << puissance.getValue() << " MW" << std::endl;
             }
     };
 }

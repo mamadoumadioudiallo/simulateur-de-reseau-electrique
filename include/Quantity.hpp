@@ -79,12 +79,21 @@ class Quantity {
         } //cette condition est la pour empecher de diviser par 0
         return Quantity<PowerTag>(value / other.getValue());
     }
+    Quantity& operator*=(double facteur) {
+        value *= facteur;
+        return *this;
+    }
 
 };
 template <typename Tag>
 std::ostream& operator<<(std::ostream& os, const Quantity<Tag>& quantity) {
     os << quantity.getValue();
     return os;
+}
+template <typename Tag>
+Quantity<Tag> operator*(Quantity<Tag> quantite, double facteur) {
+    quantite *= facteur;
+    return quantite;
 }
 // j'ai utilsé using car il me permet de creer un alisa pour simplifier l'eciture
 using Power = Quantity<PowerTag>;
